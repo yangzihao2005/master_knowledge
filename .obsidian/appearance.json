@@ -3,5 +3,6 @@
   "enabledCssSnippets": [
     "hide-assets",
     "vault-images"
-  ]
+  ],
+  "showRibbon": true
 }
