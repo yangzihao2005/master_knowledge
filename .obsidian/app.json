@@ -1,7 +1,4 @@
 {
   "alwaysUpdateLinks": true,
-  "attachmentFolderPath": "./assets",
-  "userIgnoreFilters": [
-    "_system/Ink/"
-  ]
+  "attachmentFolderPath": "./assets"
 }
