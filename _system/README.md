@@ -175,8 +175,18 @@ media-lib/
 | Style Settings | 1.0.9 | 主题/片段的统一调参入口 |
 | Image Captions | 1.2.1 | 图片题注、左/中/右对齐、宽度 |
 | Hider | 1.7.1 | 隐藏状态栏、滚动条、库名等 |
+| Dataview | 0.5.70 | 主页的「最近编辑」动态列表 |
+| Homepage | 4.6.0 | 启动时自动打开 `Home.md`（阅读视图） |
 
 > Media Extended 当前未启用；`_system/media-lib/index.base` 已从 `mx-media-lib` 视图改为**原生 Bases Cards**，可直接浏览网课截图和英语图片。
+
+### 主页仪表盘
+
+- 入口：根目录 `Home.md`，启动时由 Homepage 自动打开（阅读视图）
+- 样式：`.obsidian/snippets/dashboard.css`（Hero 横幅、卡片入口、统计条、今日焦点、最近编辑）
+- 最近编辑：Dataview `LIST`，按修改时间排序，排除 `_system`
+- 想换启动页：`设置 → Homepage`
+- 想改风格：只改 `Home.md` 和 `dashboard.css`，不影响任何笔记内容
 
 ### 图片存放规则
 

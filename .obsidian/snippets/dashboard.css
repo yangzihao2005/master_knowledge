@@ -230,3 +230,8 @@ body.app-layout-card .mod-root .workspace-leaf-content {
   padding-left: 0.6em;
   border-left: 3px solid var(--dashboard-accent);
 }
+
+/* 隐藏 Maple 在 Live Preview 里加的 H1/H2 小标签 */
+.home-dashboard .HyperMD-header::before {
+  display: none !important;
+}
