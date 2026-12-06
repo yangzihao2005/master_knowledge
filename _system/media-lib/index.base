@@ -1,24 +1,27 @@
-formulas:
-  duration: duration(duration + 's')
-  subtitle: "[album, creator].filter(value.isTruthy()).join(' - ')"
-properties:
-  formula.duration:
-    displayName: 时长
 views:
-  - type: mx-media-lib
-    name: 媒体库
+  - type: cards
+    name: 网课截图
     filters:
       and:
-        - '!note["mx-uid"].isEmpty()'
-    order:
-      - mx-uid
-      - title
-      - media
-      - video
-      - audio
-      - formula.subtitle
-      - formula.duration
+        - file.folder == "_system/media-lib/picture"
+    order: []
     sort:
       - property: file.ctime
         direction: DESC
-    subtitleSource: formula.subtitle
+    image: file.file
+    imageFit: cover
+    imageAspectRatio: 1
+    cardSize: 240
+  - type: cards
+    name: 英语图片
+    filters:
+      and:
+        - file.folder == "4.英语/assets"
+    order: []
+    sort:
+      - property: file.ctime
+        direction: DESC
+    image: file.file
+    imageFit: cover
+    imageAspectRatio: 1
+    cardSize: 240

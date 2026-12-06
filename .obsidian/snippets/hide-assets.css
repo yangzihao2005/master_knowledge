@@ -1,0 +1,13 @@
+/* 文件树里隐藏所有 assets 文件夹（只影响显示，不移动文件、不破坏链接） */
+.nav-folder:has(> .nav-folder-title[data-path="assets"]),
+.nav-folder:has(> .nav-folder-title[data-path$="/assets"]) {
+  display: none;
+}
+
+/* 兼容旧版文件树结构 */
+.nav-folder-title[data-path="assets"],
+.nav-folder-title[data-path$="/assets"],
+.nav-folder-title[data-path="assets"] + .nav-folder-children,
+.nav-folder-title[data-path$="/assets"] + .nav-folder-children {
+  display: none;
+}

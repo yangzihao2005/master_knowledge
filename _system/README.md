@@ -159,3 +159,43 @@ media-lib/
 ## 📄 License
 
 个人学习使用。第三方插件源码（`main.js` 等）遵循其原作者许可；仓库内其余原创脚本与文档采用 MIT。
+
+---
+
+## 🎨 界面与图片规范（2026-12 更新）
+
+### 主题与插件
+
+| 组件 | 版本 | 用途 |
+|---|---|---|
+| Minimal | 9.1.4 | 主主题，适配当前 Obsidian 1.15.1 |
+| Minimal Theme Settings | 9.0.0 | 调色、内容宽度、图片最大化等 |
+| Style Settings | 1.0.9 | 主题/片段的统一调参入口 |
+| Image Captions | 1.2.1 | 图片题注、左/中/右对齐、宽度 |
+| Hider | 1.7.1 | 隐藏状态栏、滚动条、库名等 |
+
+> Media Extended 当前未启用；`_system/media-lib/index.base` 已从 `mx-media-lib` 视图改为**原生 Bases Cards**，可直接浏览网课截图和英语图片。
+
+### 图片存放规则
+
+- 新粘贴图片：当前笔记同目录下的 `assets/`（Obsidian 设置已固定为 `./assets`）
+- 网课 / PDF++ 截图：`_system/media-lib/picture/`
+- 历史英语图片：`4.英语/assets/`
+- 文件树中用 CSS 隐藏 `assets/`，只影响显示，不移动文件、不破坏链接
+
+### 图片写法
+
+```markdown
+![[图片名.png|题注|center|300]]
+```
+
+- `题注` 会显示在图片下方
+- `left` / `center` / `right` 控制位置
+- 数字控制宽度（px），也可用 Obsidian 1.13 原生拖拽改大小
+
+### 维护约定
+
+- 批量整理前先 `git commit`
+- 不要把 `assets` 改成 `.assets` 点文件夹（Obsidian 不索引，链接会失效）
+- 不要再同时安装其他附件管理器（会争抢粘贴事件）
+- 每季度检查一次未引用图片，确认后再删除
