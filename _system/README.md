@@ -96,7 +96,7 @@ Ctrl+Shift+R 加权组卷 ──▶ 抽测组卷/ ──二刷──▶ #已攻�
 
 ## 🔐 发布前检查
 
-- `scripts/.env`、`scripts/*.log`、`scripts/.bili_cache.json` 不入库
+- `scripts/.env`、`scripts/*.log` 不入库
 - `1.考研数学/`、`4.英语/`、`B站收藏夹.md`、`经济记录.md` 等非 408 内容已移出库
 - `*.pdf` 体积较大，默认不入 Git；需要备份请整库复制或使用归档目录
 
