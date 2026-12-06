@@ -1,22 +1,9 @@
 views:
   - type: cards
-    name: 网课截图
+    name: 408 截图
     filters:
       and:
         - file.folder == "_system/media-lib/picture"
-    order: []
-    sort:
-      - property: file.ctime
-        direction: DESC
-    image: file.file
-    imageFit: cover
-    imageAspectRatio: 1
-    cardSize: 240
-  - type: cards
-    name: 英语图片
-    filters:
-      and:
-        - file.folder == "4.英语/assets"
     order: []
     sort:
       - property: file.ctime

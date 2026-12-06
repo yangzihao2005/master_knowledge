@@ -5,8 +5,8 @@
  * 绑定：QuickAdd 宏「ASR批量转写」→ User Script（快捷键 Ctrl+Shift+A）。
  */
 const VIDEO_FOLDER = "F:\\408视频"; // 网课视频所在目录（要换目录改这里）
-const ASR_SCRIPT = "D:\\master_knowledge\\scripts\\mimo_asr_batch.py";
-const OUTPUT_DIR = "D:\\master_knowledge\\_system\\10.转写结果"; // 转写结果统一输出到仓库 _system/网课转写结果/
+const ASR_SCRIPT = "D:\\Projects\\05_notes\\master_knowledge\\scripts\\mimo_asr_batch.py";
+const OUTPUT_DIR = "D:\\Projects\\05_notes\\master_knowledge\\_system\\网课转写结果"; // 转写结果统一输出到仓库 _system/网课转写结果/
 
 let NoticeCtor = null;
 try {
@@ -15,7 +15,7 @@ try {
 	NoticeCtor = null;
 }
 function toast(msg) {
-	console.log("[22408·ASR]", msg);
+	console.log("[408·ASR]", msg);
 	try {
 		if (NoticeCtor) new NoticeCtor(msg);
 	} catch (e) {

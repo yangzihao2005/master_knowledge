@@ -4,7 +4,7 @@
  * 挂载方式：QuickAdd 设置 → Macros → 新建「随机重测组卷」 → User Script 指到本文件 → 绑快捷键
  *
  * 功能：
- *  1. 从 3.复盘与题库/02.错题与重测库/数二错题 与 408错题（可选附带根目录老文件 错题测试.md）下所有 *_错题集.md
+ *  1. 从 3.复盘与题库/02.错题与重测库/408错题 下所有 *_错题集.md
  *     解析出全部错题（依赖 extract_mistakes.js 写入的 <!-- mistake: {...} --> 标记）。
  *  2. 加权随机抽取 10~15 题：#顽固错题 权重最高优先重测，#已攻克 权重极低。
  *  3. 生成重测卷到 3.复盘与题库/02.错题与重测库/抽测组卷/<日期> 错题重测卷.md，**只保留题干与 _system/media-lib/PDF++ 配图**：
@@ -14,8 +14,8 @@
  */
 
 // ===== 可调配置 =====
-const ARCHIVE_FOLDERS = ["3.复盘与题库/02.错题与重测库/数二错题", "3.复盘与题库/02.错题与重测库/408错题"]; // 错题集扫描目录
-const EXTRA_ARCHIVE_FILES = ["3.复盘与题库/02.错题与重测库/错题测试.md"]; // 根目录迁移过来的历史错题件（存在才收录）
+const ARCHIVE_FOLDERS = ["3.复盘与题库/02.错题与重测库/408错题"]; // 错题集扫描目录
+const EXTRA_ARCHIVE_FILES = []; // 历史错题件（当前为空）
 const OUTPUT_DIR = "3.复盘与题库/02.错题与重测库/抽测组卷";
 const COUNT_RANGE = [10, 15]; // 随机抽题数量范围（题库不足时取全部）
 const WEIGHTS = { stubborn: 5, conquered: 0.2, normal: 1 }; // 抽中权重
@@ -28,7 +28,7 @@ try {
 	NoticeCtor = null;
 }
 function toast(msg) {
-	console.log("[22408·随机组卷]", msg);
+	console.log("[408·随机组卷]", msg);
 	try {
 		if (NoticeCtor) new NoticeCtor(msg);
 	} catch (e) {
