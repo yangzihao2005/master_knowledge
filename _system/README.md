@@ -168,8 +168,10 @@ media-lib/
 
 | 组件 | 版本 | 用途 |
 |---|---|---|
-| Minimal | 9.1.4 | 主主题，适配当前 Obsidian 1.15.1 |
-| Minimal Theme Settings | 9.0.0 | 调色、内容宽度、图片最大化等 |
+| Maple | 1.5.21 | 主主题（当前使用） |
+| Border | 1.13.10 | 备用主题（卡片式） |
+| Minimal | 9.1.4 | 备用主题（极简） |
+| Minimal Theme Settings | 9.0.0 | 仅切回 Minimal 时启用 |
 | Style Settings | 1.0.9 | 主题/片段的统一调参入口 |
 | Image Captions | 1.2.1 | 图片题注、左/中/右对齐、宽度 |
 | Hider | 1.7.1 | 隐藏状态栏、滚动条、库名等 |
