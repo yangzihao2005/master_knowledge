@@ -52,3 +52,6 @@ desktop.ini
 *.swp
 *~
 ~$*
+
+# ---------- 可重装的主题二进制（克隆后由 Obsidian 自行安装）----------
+.obsidian/themes/
