@@ -1,0 +1,180 @@
+/* ============================================================
+   主页仪表盘 + Maple 全局氛围
+   只影响外观，不改任何笔记内容
+   ============================================================ */
+
+/* 全局：更深一点的蓝紫渐变 + 卡片间距 */
+body.app-layout-card.theme-dark {
+  --app-bg-image:
+    radial-gradient(1200px 700px at 12% -10%, rgba(99, 102, 241, 0.22), transparent 60%),
+    radial-gradient(900px 600px at 100% 0%, rgba(192, 132, 252, 0.16), transparent 55%),
+    linear-gradient(135deg, #0b1020 0%, #111a2e 45%, #0b1020 100%);
+  --app-layout-spacing: 10px;
+}
+
+body.app-layout-card .mod-root .workspace-leaf-content {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- 主页基础变量 ---------- */
+.home-dashboard {
+  --dashboard-accent: #8b9cff;
+  --dashboard-card: rgba(255, 255, 255, 0.045);
+  --dashboard-border: rgba(255, 255, 255, 0.10);
+}
+
+/* ---------- Hero 横幅 ---------- */
+.home-dashboard .callout[data-callout="hero"] {
+  --callout-color: 139, 156, 255;
+  --callout-icon: lucide-sparkles;
+  background:
+    radial-gradient(900px 300px at 10% 0%, rgba(99, 102, 241, 0.38), transparent 60%),
+    radial-gradient(700px 300px at 90% 20%, rgba(192, 132, 252, 0.28), transparent 60%),
+    linear-gradient(135deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.92));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 2.2em 2.4em;
+  margin: 0 0 1.2em 0;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.home-dashboard .callout[data-callout="hero"] .callout-title {
+  font-size: 1.9em;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  background: linear-gradient(90deg, #c7d2fe, #f0abfc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.home-dashboard .callout[data-callout="hero"] .callout-content {
+  font-size: 1.02em;
+  color: rgba(226, 232, 240, 0.92);
+}
+
+.home-dashboard .callout[data-callout="hero"] .callout-content p:first-child {
+  font-size: 1.35em;
+  font-weight: 700;
+  color: #f8fafc;
+  margin-top: 0.2em;
+}
+
+.home-dashboard .callout[data-callout="hero"] .callout-content code {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  color: #c7d2fe;
+}
+
+/* ---------- 卡片入口 ---------- */
+.home-dashboard .callout[data-callout="cards"] {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0 0 1.4em 0;
+}
+
+.home-dashboard .callout[data-callout="cards"] .callout-title {
+  display: none;
+}
+
+.home-dashboard .callout[data-callout="cards"] .callout-content > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.home-dashboard .callout[data-callout="cards"] .callout-content > ul > li {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.025));
+  border: 1px solid var(--dashboard-border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.home-dashboard .callout[data-callout="cards"] .callout-content > ul > li:hover {
+  transform: translateY(-2px);
+  border-color: rgba(139, 156, 255, 0.55);
+  background: linear-gradient(180deg, rgba(139, 156, 255, 0.14), rgba(255, 255, 255, 0.03));
+}
+
+.home-dashboard .callout[data-callout="cards"] .callout-content > ul > li > a {
+  display: block;
+  font-size: 1.02em;
+  font-weight: 650;
+  color: #e2e8f0;
+  text-decoration: none;
+}
+
+.home-dashboard .callout[data-callout="cards"] .callout-content > ul > li > a:hover {
+  color: #c7d2fe;
+}
+
+/* ---------- 统计条 ---------- */
+.home-dashboard .callout[data-callout="stats"] {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--dashboard-border);
+  border-radius: 14px;
+  padding: 0.8em 1.2em;
+  margin: 0 0 1.6em 0;
+  text-align: center;
+  color: rgba(226, 232, 240, 0.75);
+  letter-spacing: 0.02em;
+}
+
+.home-dashboard .callout[data-callout="stats"] .callout-title {
+  display: none;
+}
+
+.home-dashboard .callout[data-callout="stats"] .callout-content {
+  font-size: 0.95em;
+}
+
+.home-dashboard .callout[data-callout="stats"] strong {
+  color: #e2e8f0;
+}
+
+/* ---------- 今日焦点 ---------- */
+.home-dashboard .callout[data-callout="focus"] {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.55), rgba(30, 27, 75, 0.35));
+  border: 1px solid var(--dashboard-border);
+  border-left: 3px solid var(--dashboard-accent);
+  border-radius: 14px;
+  padding: 1em 1.2em;
+}
+
+.home-dashboard .callout[data-callout="focus"] .callout-title {
+  display: none;
+}
+
+/* ---------- 最近编辑 ---------- */
+.home-dashboard .dataview.list-view-ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+}
+
+.home-dashboard .dataview.list-view-ul > li {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--dashboard-border);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.home-dashboard .dataview.list-view-ul > li:hover {
+  border-color: rgba(139, 156, 255, 0.45);
+}
+
+/* ---------- 标题 ---------- */
+.home-dashboard h2 {
+  font-size: 1.15em;
+  margin-top: 1.6em;
+  padding-left: 0.6em;
+  border-left: 3px solid var(--dashboard-accent);
+}

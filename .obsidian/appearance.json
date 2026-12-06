@@ -2,7 +2,8 @@
   "cssTheme": "Maple",
   "enabledCssSnippets": [
     "hide-assets",
-    "vault-images"
+    "vault-images",
+    "dashboard"
   ],
   "showRibbon": true
 }
