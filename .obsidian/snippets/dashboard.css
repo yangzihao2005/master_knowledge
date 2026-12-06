@@ -23,6 +23,13 @@ body.app-layout-card .mod-root .workspace-leaf-content {
   --dashboard-border: rgba(255, 255, 255, 0.10);
 }
 
+/* 主页不显示文件标题和属性区 */
+.home-dashboard .inline-title,
+.home-dashboard .metadata-container,
+.home-dashboard .frontmatter-container {
+  display: none !important;
+}
+
 /* ---------- Hero 横幅 ---------- */
 .home-dashboard .callout[data-callout="hero"] {
   --callout-color: 139, 156, 255;
@@ -38,7 +45,8 @@ body.app-layout-card .mod-root .workspace-leaf-content {
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
-.home-dashboard .callout[data-callout="hero"] .callout-title {
+.home-dashboard .callout[data-callout="hero"] .callout-title,
+.home-dashboard .callout[data-callout="hero"] .callout-title-inner {
   font-size: 1.9em;
   font-weight: 800;
   letter-spacing: 0.02em;
@@ -68,14 +76,56 @@ body.app-layout-card .mod-root .workspace-leaf-content {
 
 /* ---------- 卡片入口 ---------- */
 .home-dashboard .callout[data-callout="cards"] {
-  background: transparent;
-  border: none;
-  padding: 0;
-  margin: 0 0 1.4em 0;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 0 1.4em 0 !important;
+}
+
+.home-dashboard .callout[data-callout="cards"] .callout-content {
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+/* 去掉 Live Preview 给 callout 外面加的那圈框和编辑按钮 */
+.home-dashboard .cm-embed-block.cm-callout:has(.callout[data-callout="cards"]) {
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.home-dashboard .edit-block-button,
+.home-dashboard .cm-embed-block .edit-block-button {
+  display: none !important;
 }
 
 .home-dashboard .callout[data-callout="cards"] .callout-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0 0 0.6em 0.2em;
+  margin: 0;
+  font-size: 0.8em;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dashboard-accent);
+  background: transparent;
+  border: none;
+}
+
+.home-dashboard .callout[data-callout="cards"] .callout-title-inner {
+  color: var(--dashboard-accent);
+}
+
+.home-dashboard .callout[data-callout="cards"] .callout-icon {
   display: none;
+}
+
+/* 卡片里用 emoji，不要 Maple 默认的链接文件图标 */
+.home-dashboard .callout[data-callout="cards"] .callout-content a::before {
+  display: none !important;
 }
 
 .home-dashboard .callout[data-callout="cards"] .callout-content > ul {
@@ -103,7 +153,9 @@ body.app-layout-card .mod-root .workspace-leaf-content {
 }
 
 .home-dashboard .callout[data-callout="cards"] .callout-content > ul > li > a {
-  display: block;
+  display: flex;
+  align-items: center;
+  min-height: 2.2em;
   font-size: 1.02em;
   font-weight: 650;
   color: #e2e8f0;
